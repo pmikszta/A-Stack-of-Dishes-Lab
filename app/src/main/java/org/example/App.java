@@ -4,11 +4,37 @@
 package org.example;
 
 public class App {
-    public String getGreeting() {
-        return "Hello World!";
-    }
-
     public static void main(String[] args) {
-        System.out.println(new App().getGreeting());
+
+        DishStack dishStack = new DishStack(3);
+
+        // Check the stack is empty
+        System.out.println("Initial stack size: " + dishStack.size());
+        System.out.println("-----------------------------------\n");
+
+        // add items
+        System.out.println("Adding Items");
+        System.out.println("-----------------------------------\n");
+        dishStack.push(new Dish("Big Plate"));
+        dishStack.push(new Dish("Small Bowl"));
+         dishStack.push(new Dish("Mug"));
+        dishStack.push(new Dish("Plain Plates"));  // triggers "stack full"
+
+        // Check size after adding items
+        System.out.println("Size after pushing items: " + dishStack.size());
+
+         // Show top item
+        System.out.println("Top item: " + dishStack.peek());
+
+        // Pop all items
+        System.out.println("\nPopping Items");
+        System.out.println("-----------------------------------\n");
+        while (dishStack.size() > 0) {
+             Dish popped = dishStack.pop();
+            System.out.println("Popped: " + popped.description);
+        }
+
+        // Final size check
+        System.out.println("Final stack size after popping all items: " + dishStack.size());
     }
 }
